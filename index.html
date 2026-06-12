@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>She Spray-Tanned Victoria's Secret Angels for 15 Years | MSK Labs</title>
+  <meta name="description" content="Mishel, co-founder of MSK Labs, reveals why every self-tanner has failed you — and the patent-pending formula she built after 15 years backstage at Victoria's Secret." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:  #121110;
+      --ivory:  #F2EDE4;
+      --navy:   #2A2C69;
+      --gold:   #D9B36C;
+      --gold-dark: #b8923f;
+      --text-dark: #1a1917;
+      --text-mid:  #3d3b38;
+      --border:    rgba(217,179,108,0.25);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text-dark);
+      font-family: var(--sans);
+      font-size: 18px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* =============================================
+       READING PROGRESS BAR — FIX 2: z-index 9999
+    ============================================= */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 0%;
+      height: 3px;
+      background: var(--gold);
+      z-index: 9999;
+      transition: width 0.1s linear;
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    /* =============================================
+       PAGE WRAPPER
+    ============================================= */
+    .page-outer {
+      background: var(--black);
+      min-height: 100vh;
+    }
+
+    /* =============================================
+       PUBLICATION MASTHEAD
+       FIX 1: masthead-inner constrains nav to grid width
+    ============================================= */
+    .masthead {
+      background: var(--black);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 3px;
+      z-index: 99;
+    }
+
+    .masthead-inner {
+      max-width: 1116px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .masthead-logo {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--ivory);
+      text-transform: uppercase;
+    }
+
+    .masthead-logo span { color: var(--gold); }
+
+    .masthead-tag {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.85;
+    }
+
+    /* =============================================
+       LAYOUT GRID (article + sticky sidebar)
+       FIX 1: max-width 1116px = 24+720+48+300+24
+              so 1fr column = exactly 720px
+    ============================================= */
+    .layout-grid {
+      max-width: 1116px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 0 48px;
+      padding: 0 24px;
+      position: relative;
+    }
+
+    /* =============================================
+       ARTICLE COLUMN
+       FIX 1: removed max-width: 720px — the 1fr
+              column is now exactly 720px, so the
+              ivory card fills it completely and
+              is centered with the grid's margin:auto
+    ============================================= */
+    .article-col {
+      width: 100%;
+      background: var(--ivory);
+      padding: 72px 64px 80px;
+    }
+
+    /* =============================================
+       STICKY SIDEBAR
+    ============================================= */
+    .sidebar-col {
+      width: 300px;
+      padding-top: 40px;
+    }
+
+    .sidebar-sticky {
+      position: sticky;
+      top: 80px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sidebar-sticky.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sidebar-card {
+      background: var(--black);
+      border: 1px solid var(--gold);
+      padding: 28px 24px;
+      border-radius: 2px;
+    }
+
+    .sidebar-card .s-label {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .sidebar-card .s-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ivory);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .sidebar-card .s-price {
+      font-family: var(--sans);
+      font-size: 26px;
+      font-weight: 300;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .sidebar-card .s-desc {
+      font-size: 12px;
+      color: rgba(242,237,228,0.7);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .sidebar-card .btn-sidebar {
+      display: block;
+      width: 100%;
+      background: var(--gold);
+      color: var(--black);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 14px 20px;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 1px;
+      transition: background 0.2s;
+    }
+
+    .sidebar-card .btn-sidebar:hover { background: var(--gold-dark); }
+
+    .sidebar-card .s-risk {
+      font-size: 11px;
+      color: rgba(242,237,228,0.45);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* =============================================
+       ARTICLE HEADER
+    ============================================= */
+    .article-feature-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(217,179,108,0.08);
+      border: 1px solid rgba(217,179,108,0.3);
+      padding: 6px 14px;
+      margin-bottom: 28px;
+    }
+
+    .article-headline {
+      font-family: var(--serif);
+      font-size: 52px;
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--text-dark);
+      margin-bottom: 28px;
+    }
+
+    .article-byline {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 0;
+      border-top: 1px solid rgba(26,25,23,0.12);
+      border-bottom: 1px solid rgba(26,25,23,0.12);
+      margin-bottom: 36px;
+    }
+
+    .author-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: linear-gradient(135deg, #2A2C69 0%, #121110 100%);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .byline-meta { flex: 1; }
+
+    .byline-name {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 2px;
+    }
+
+    .byline-detail {
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--text-mid);
+      opacity: 0.7;
+    }
+
+    /* =============================================
+       LEDE PARAGRAPH
+    ============================================= */
+    .lede {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--text-dark);
+      margin-bottom: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(26,25,23,0.1);
+    }
+
+    /* =============================================
+       ARTICLE SECTIONS
+    ============================================= */
+    .article-section {
+      margin-bottom: 56px;
+    }
+
+    .section-label {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+    }
+
+    .body-text {
+      font-family: var(--sans);
+      font-size: 18px;
+      line-height: 1.78;
+      color: var(--text-mid);
+      margin-bottom: 20px;
+    }
+
+    .body-text + .body-text { margin-top: 0; }
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 48px 0;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(217,179,108,0.2);
+    }
+
+    .section-divider span {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--gold);
+      opacity: 0.5;
+    }
+
+    .pull-quote {
+      background: var(--navy);
+      padding: 36px 40px;
+      margin: 40px -20px;
+      position: relative;
+    }
+
+    .pull-quote::before {
+      content: '\201C';
+      font-family: var(--serif);
+      font-size: 120px;
+      color: var(--gold);
+      opacity: 0.15;
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      line-height: 1;
+    }
+
+    .pull-quote p {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--ivory);
+      position: relative;
+      z-index: 1;
+    }
+
+    .trust-element {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: rgba(217,179,108,0.06);
+      border-left: 3px solid var(--gold);
+      padding: 16px 20px;
+      margin: 32px 0;
+    }
+
+    .trust-element p {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-style: italic;
+      color: var(--text-mid);
+      opacity: 0.85;
+    }
+
+    .ingredient-box {
+      background: var(--black);
+      border: 1px solid var(--gold);
+      padding: 36px 36px 28px;
+      margin: 40px 0;
+    }
+
+    .ingredient-box .ib-label {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .ingredient-item {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(217,179,108,0.12);
+      align-items: flex-start;
+    }
+
+    .ingredient-item:last-child { border-bottom: none; }
+
+    .ingredient-name {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--gold);
+      min-width: 160px;
+      flex-shrink: 0;
+    }
+
+    .ingredient-desc {
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(242,237,228,0.75);
+    }
+
+    .inline-cta {
+      border: 1px solid var(--gold);
+      padding: 28px 32px;
+      margin: 44px 0;
+      background: rgba(217,179,108,0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .inline-cta .ic-text .ic-product {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .inline-cta .ic-text .ic-sub {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--text-mid);
+      opacity: 0.75;
+      line-height: 1.5;
+    }
+
+    .inline-cta .ic-btn {
+      background: var(--gold);
+      color: var(--black);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+
+    .inline-cta .ic-btn:hover { background: var(--gold-dark); }
+
+    .testimonials-grid { margin: 40px 0; }
+
+    .testimonial-card {
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(26,25,23,0.1);
+    }
+
+    .testimonial-card:last-child { border-bottom: none; }
+
+    .testimonial-quote {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .testimonial-quote::before {
+      content: '\201C';
+      position: absolute;
+      left: 0;
+      top: -2px;
+      font-size: 36px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .testimonial-author {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      padding-left: 24px;
+    }
+
+    .testimonial-stars {
+      color: var(--gold);
+      font-size: 14px;
+      margin-bottom: 10px;
+      padding-left: 24px;
+    }
+
+    .press-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 40px 0;
+      padding: 28px 0;
+      border-top: 1px solid rgba(26,25,23,0.1);
+      border-bottom: 1px solid rgba(26,25,23,0.1);
+    }
+
+    .press-badge {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      background: rgba(217,179,108,0.1);
+      border: 1px solid rgba(217,179,108,0.3);
+      padding: 8px 16px;
+    }
+
+    .before-after {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin: 40px 0;
+    }
+
+    .ba-card { padding: 40px 28px; text-align: center; }
+    .ba-card.before-card { background: #E8E4DD; }
+    .ba-card.after-card { background: linear-gradient(145deg, #C8A882, #D4B896); }
+
+    .ba-label {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .before-card .ba-label { color: rgba(26,25,23,0.45); }
+    .after-card .ba-label { color: rgba(26,25,23,0.6); }
+
+    .ba-day {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .before-card .ba-day { color: #5a5754; }
+    .after-card .ba-day { color: #2d1f0a; }
+
+    .ba-desc { font-family: var(--sans); font-size: 13px; line-height: 1.5; }
+    .before-card .ba-desc { color: rgba(26,25,23,0.55); }
+    .after-card .ba-desc { color: rgba(26,25,23,0.7); }
+
+    .final-cta-section {
+      background: var(--black);
+      padding: 56px 48px;
+      margin: 0 -64px -80px;
+    }
+
+    .final-cta-header {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .final-cta-title {
+      font-family: var(--serif);
+      font-size: 42px;
+      font-weight: 600;
+      color: var(--ivory);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .final-cta-price {
+      font-family: var(--sans);
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .final-cta-sub {
+      font-family: var(--sans);
+      font-size: 14px;
+      color: rgba(242,237,228,0.65);
+      line-height: 1.6;
+      margin-bottom: 28px;
+      max-width: 480px;
+    }
+
+    .ingredients-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .ing-pill {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: rgba(242,237,228,0.7);
+      background: rgba(242,237,228,0.07);
+      border: 1px solid rgba(242,237,228,0.15);
+      padding: 6px 14px;
+    }
+
+    .final-awards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .award-badge {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(217,179,108,0.08);
+      border: 1px solid rgba(217,179,108,0.2);
+      padding: 7px 14px;
+    }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      background: var(--gold);
+      color: var(--black);
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 20px 36px;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      margin-bottom: 14px;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--gold-dark); }
+
+    .btn-secondary {
+      display: block;
+      width: 100%;
+      background: transparent;
+      color: var(--ivory);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      padding: 16px 36px;
+      border: 1px solid rgba(242,237,228,0.2);
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      margin-bottom: 24px;
+      transition: border-color 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: rgba(242,237,228,0.5); }
+
+    .risk-reversal {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: rgba(242,237,228,0.5);
+      text-align: center;
+      padding-top: 16px;
+      border-top: 1px solid rgba(242,237,228,0.08);
+    }
+
+    .mobile-sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--black);
+      border-top: 1px solid var(--gold);
+      padding: 14px 20px;
+      z-index: 500;
+      transform: translateY(100%);
+      transition: transform 0.35s ease;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .mobile-sticky-cta.visible { transform: translateY(0); }
+
+    .msc-text .msc-product {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ivory);
+    }
+
+    .msc-text .msc-price {
+      font-family: var(--sans);
+      font-size: 14px;
+      color: var(--gold);
+    }
+
+    .msc-btn {
+      background: var(--gold);
+      color: var(--black);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 12px 20px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .article-footer {
+      background: var(--black);
+      padding: 32px 24px;
+      text-align: center;
+      border-top: 1px solid rgba(217,179,108,0.12);
+    }
+
+    .article-footer p {
+      font-family: var(--sans);
+      font-size: 12px;
+      color: rgba(242,237,228,0.3);
+      line-height: 1.6;
+    }
+
+    /* RESPONSIVE TABLET */
+    @media (max-width: 1024px) {
+      .layout-grid { grid-template-columns: 1fr; }
+      .sidebar-col { display: none; }
+      .mobile-sticky-cta { display: flex; }
+      .article-col { max-width: 100%; padding: 52px 44px 60px; }
+      .final-cta-section { margin: 0 -44px -60px; padding: 48px 40px; }
+      .pull-quote { margin: 40px -8px; }
+    }
+
+    /* RESPONSIVE MOBILE — FIX 3: badge font-size 9px */
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .article-col { padding: 36px 24px 48px; }
+      .article-feature-badge { font-size: 9px; letter-spacing: 0.13em; }
+      .article-headline { font-size: 34px; }
+      .section-title { font-size: 26px; }
+      .lede { font-size: 20px; margin-bottom: 36px; padding-bottom: 36px; }
+      .pull-quote { margin: 32px -24px; padding: 28px 28px; }
+      .pull-quote p { font-size: 21px; }
+      .pull-quote::before { font-size: 80px; }
+      .body-text { font-size: 16px; }
+      .final-cta-section { margin: 0 -24px -48px; padding: 40px 24px; }
+      .final-cta-title { font-size: 32px; }
+      .final-cta-price { font-size: 38px; }
+      .ingredient-item { flex-direction: column; gap: 6px; }
+      .ingredient-name { min-width: auto; }
+      .ingredient-box { padding: 28px 24px; }
+      .before-after { grid-template-columns: 1fr; gap: 2px; }
+      .inline-cta { flex-direction: column; gap: 16px; padding: 24px 20px; }
+      .inline-cta .ic-btn { width: 100%; text-align: center; display: block; }
+      .masthead { padding: 0; }
+      .masthead-inner { padding: 12px 16px; }
+      .masthead-tag { display: none; }
+    }
+
+    .gold { color: var(--gold); }
+    .italic { font-style: italic; }
+
+    /* =============================================
+       IMAGE PLACEHOLDERS
+    ============================================= */
+    .img-placeholder {
+      border: 2px dashed #D9B36C;
+      background: #1a1814;
+      border-radius: 8px;
+      padding: 32px 24px;
+      text-align: center;
+      margin: 24px 0;
+      color: #D9B36C;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .img-placeholder .placeholder-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+    .img-placeholder .placeholder-title { font-size: 15px; font-weight: 600; display: block; margin-bottom: 6px; color: #F2EDE4; }
+    .img-placeholder .placeholder-spec { font-size: 12px; color: #9a8a6a; display: block; margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<div class="page-outer">
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-logo">MSK <span>Labs</span></div>
+      <div class="masthead-tag">Beauty Intel &middot; June 2026</div>
+    </div>
+  </header>
+
+  <div class="layout-grid">
+
+    <main class="article-col" id="article-col">
+
+      <!-- FIX 3: shortened badge text so OPRAH AWARD never wraps on mobile -->
+      <div class="article-feature-badge">
+        &#9733; Oprah Award &nbsp;&middot;&nbsp; Allure &nbsp;&middot;&nbsp; Derm Tested &nbsp;&middot;&nbsp; Patent Pending
+      </div>
+
+      <h1 class="article-headline">
+        She Spray-Tanned Victoria's Secret Angels for 15 Years. Then She Made a Product That Replaces the Appointment.
+      </h1>
+
+      <div class="article-byline">
+        <div class="img-placeholder" style="width:72px;flex-shrink:0;padding:12px 8px;margin:0;">
+          <span style="font-size:22px;display:block;margin-bottom:4px;">📷</span>
+          <span class="placeholder-title" style="font-size:11px;">MISHEL — AUTHOR HEADSHOT</span>
+          <span class="placeholder-spec" style="font-size:10px;">400×400px · Square or circle crop · JPG/WebP</span>
+        </div>
+        <div class="byline-meta">
+          <div class="byline-name">By Mishel, Co-Founder, MSK Labs</div>
+          <div class="byline-detail">June 2026 &nbsp;&middot;&nbsp; 5 min read</div>
+        </div>
+      </div>
+
+      <p class="lede">
+        &ldquo;I have applied self-tan on more skin than any dermatologist has examined. Models. Celebrities. Women who step onto the Victoria&rsquo;s Secret runway in front of millions of people. And after 15 years doing this, I can tell you exactly why every self-tanner you&rsquo;ve ever tried has failed you &mdash; and exactly how I fixed it.&rdquo;
+      </p>
+
+      <div class="article-section">
+        <span class="section-label">Section 01</span>
+        <h2 class="section-title">What Backstage at Victoria's Secret Taught Me About Skin</h2>
+        <p class="body-text">The first time I worked a Victoria's Secret fashion show, I was 26 years old and absolutely terrified. You don't get a second chance backstage at an event like that. These women's bodies are their careers. Their skin had to be flawless &mdash; glowing, even, bronzed but never orange, and it had to last through five costume changes, stage lighting that makes everything look wrong, and three hours of movement.</p>
+
+        <div class="img-placeholder">
+          <span class="placeholder-icon">📷</span>
+          <span class="placeholder-title">BACKSTAGE ATMOSPHERE &mdash; EDITORIAL IMAGE</span>
+          A glamorous, editorial backstage or runway vibe image.<br>
+          Models in prep, beauty backstage, warm runway lighting.<br>
+          <strong style="color:#D9B36C;">⚠️ Do NOT use Victoria's Secret logo or branding.</strong><br>
+          Use licensed editorial stock or MSK-owned photography.
+          <span class="placeholder-spec">Recommended: 720&times;480px &middot; 3:2 ratio &middot; Full-width in article column &middot; JPG/WebP</span>
+        </div>
+
+        <p class="body-text">I learned more in that first show than in years of beauty school. I learned what a perfect tan actually looks like &mdash; not the bronzer-baked, spray-bottle version the industry was selling. A real, healthy tan looks like skin that's been in warm sunlight. Not orange. Not dark. Just warm, even, radiant. The kind of glow that makes you look like you take care of yourself.</p>
+        <p class="body-text">I also learned what a bad tan looks like. And I swore I'd never be the reason someone walked out looking like the latter.</p>
+        <div class="pull-quote"><p>A perfect tan looks like skin that's been in warm sunlight. Not orange. Not dark. Just warm, even, radiant.</p></div>
+      </div>
+
+      <div class="section-divider"><span>&#10022;</span></div>
+
+      <div class="article-section">
+        <span class="section-label">Section 02</span>
+        <h2 class="section-title">What I Saw on Every Client's Skin &mdash; And in Every Product</h2>
+        <p class="body-text">Over 15 years backstage, I worked with hundreds of women. Models, yes &mdash; but also the real women who came through my studio in between shows. Women with oily skin who broke out from anything. Women with fair skin who couldn't get color without going orange. Women who had ruined expensive sheets and given up on face tanners entirely.</p>
+        <p class="body-text">They all had the same complaints. The same collection of horror stories.</p>
+
+        <div class="img-placeholder">
+          <span class="placeholder-icon">📷</span>
+          <span class="placeholder-title">PROBLEM VISUAL &mdash; “WHAT A BAD TAN LOOKS LIKE”</span>
+          Before image showing uneven, orange-tinted, or patchy self-tanner result on facial skin.<br>
+          This is the agitation visual &mdash; make it real and relatable, not shocking.<br>
+          Can be subtle: slightly uneven skin tone, visible patchiness.
+          <span class="placeholder-spec">Recommended: 720&times;480px &middot; Close-up skin texture &middot; Neutral lighting &middot; JPG/WebP</span>
+        </div>
+        <p class="body-text">The orange face that surprised her at 6am. The breakout that cost her a photo shoot. The pillow that was still stained three washes later. The smell her husband noticed before she even got to the bathroom.</p>
+        <p class="body-text">I heard it thousands of times. And every time, I'd look at what was on the market and think: <em>there is no good answer here.</em></p>
+        <p class="body-text">The problem wasn't the women. The problem was the formulation.</p>
+        <div class="trust-element"><p>In 15 years, Mishel has worked backstage at Victoria's Secret fashion shows in New York, Paris, and Shanghai.</p></div>
+      </div>
+
+      <div class="inline-cta">
+        <div class="ic-text">
+          <div class="ic-product">The Night Affair &mdash; $40</div>
+          <div class="ic-sub">Overnight face tanning mask with patent-pending dual tanning complex + skincare actives</div>
+        </div>
+        <a href="https://msklabs.com/products/the-night-affair" class="ic-btn">Wake Up Glowing &rarr;</a>
+      </div>
+
+      <div class="section-divider"><span>&#10022;</span></div>
+
+      <div class="article-section">
+        <span class="section-label">Section 03</span>
+        <h2 class="section-title">Why Self-Tanners Turn You Orange (And Why It Doesn't Have to Be This Way)</h2>
+        <p class="body-text">Here's what's actually happening when a self-tanner turns you orange.</p>
+        <p class="body-text">The active ingredient in most self-tanners is something called DHA &mdash; dihydroxyacetone. DHA reacts with the amino acids on the surface of your skin to create color. The problem: straight DHA oxidizes fast, unevenly, and unpredictably. Put it on at 10pm and by 6am you could be anywhere from &ldquo;natural glow&rdquo; to &ldquo;I forgot to stop in Cancun.&rdquo; The speed and variability of straight DHA is the reason everyone who's had a bad experience with a self-tanner has had <em>that</em> experience.</p>
+        <p class="body-text">But there's a second tanning agent that almost no one is using. It's called Erythrulose. On its own, Erythrulose develops slowly &mdash; too slowly to be satisfying. But combined with DHA in the right ratio? It does something remarkable: it slows and refines the DHA response, making the color develop at half the speed and far more accurately.</p>
+        <p class="body-text">DHA + Erythrulose together: controlled color. No orange. No surprises.</p>
+        <p class="body-text">That's the core of what I built. But I wasn't done.</p>
+        <div class="ingredient-box">
+          <span class="ib-label">The Dual Tanning Complex &mdash; What's Inside</span>
+          <div class="ingredient-item">
+            <div class="ingredient-name">DHA + Erythrulose</div>
+            <div class="ingredient-desc">Controlled, gradual color development. No straight-DHA orange surprises. The only formulation that develops true-to-tone on every skin type.</div>
+          </div>
+          <div class="ingredient-item">
+            <div class="ingredient-name">Niacinamide</div>
+            <div class="ingredient-desc">Anti-inflammatory, pore-refining, brightening. Tans and improves skin simultaneously. Should be in every face tanning formula &mdash; almost no one uses it.</div>
+          </div>
+          <div class="ingredient-item">
+            <div class="ingredient-name">Squalane</div>
+            <div class="ingredient-desc">Skin-barrier buffer. Eliminates DHA odor. Locks in moisture while the formula works overnight. The reason it smells like a spa, not a spray can.</div>
+          </div>
+          <div class="ingredient-item">
+            <div class="ingredient-name">Lactic Acid</div>
+            <div class="ingredient-desc">Gentle exfoliation for even, patch-free application. Fades evenly, no peeling, no blotchiness. Gentle enough for nightly use.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider"><span>&#10022;</span></div>
+
+      <div class="article-section">
+        <span class="section-label">Section 04</span>
+        <h2 class="section-title">What I Set Out to Build (And What Took 3 Years to Get Right)</h2>
+        <p class="body-text">I wanted to build a face tanning product that I would put on the most scrutinized skin in the world and feel completely confident about.</p>
+        <p class="body-text">That meant: no bronzer (bronzer is why sheets stain). No harsh DHA alone (DHA is why orange happens). No occlusive base (occlusive = breakouts on facial skin). And a scent profile that didn't betray you.</p>
+        <p class="body-text">I added Niacinamide because I was sick of watching tanning products make sensitive skin worse. Niacinamide is anti-inflammatory, pore-refining, and brightening &mdash; it should be in a tanning formula for the face. It's in every top-tier facial serum for a reason.</p>
+        <p class="body-text">I added Lactic Acid because even exfoliation is the difference between a color that fades evenly and one that patches and peels. Lactic Acid preps the skin surface. It's gentle enough for nightly use.</p>
+        <p class="body-text">I added Squalane because Squalane is a skin-barrier oil that does two jobs: it buffers the DHA on the skin surface so it doesn't oxidize with that biscuity smell, and it delivers deep hydration while the formula does its work.</p>
+        <p class="body-text">After three years, what I had was a patent-pending formula that does the job of a brightening serum, a hydrating mask, an exfoliating treatment, and a self-tanner &mdash; in 2&ndash;3 pumps, 30 seconds before bed.</p>
+        <p class="body-text">I called it <strong>The Night Affair.</strong></p>
+
+        <div class="img-placeholder">
+          <span class="placeholder-icon">📷</span>
+          <span class="placeholder-title">THE NIGHT AFFAIR &mdash; HERO PRODUCT SHOT</span>
+          Clean product photography of The Night Affair bottle.<br>
+          Dark or neutral background, premium editorial treatment.<br>
+          Optional: ingredient smear/texture alongside bottle.
+          <span class="placeholder-spec">Recommended: 720&times;540px &middot; 4:3 ratio &middot; White or dark bg &middot; Already in Drive: 1TXD_duqJuaAoKIbBgxRUPNqr-9BwM5Ed &middot; JPG/WebP</span>
+        </div>
+      </div>
+
+      <div class="inline-cta">
+        <div class="ic-text">
+          <div class="ic-product">The Night Affair &mdash; $40</div>
+          <div class="ic-sub">Overnight face tanning mask &middot; Patent-pending formula &middot; No bronzer, no transfer, no orange</div>
+        </div>
+        <a href="https://msklabs.com/products/the-night-affair" class="ic-btn">Try Tonight &rarr;</a>
+      </div>
+
+      <div class="section-divider"><span>&#10022;</span></div>
+
+      <div class="article-section">
+        <span class="section-label">Section 05</span>
+        <h2 class="section-title">Real Results &mdash; What My Clients Say After the First Morning</h2>
+        <p class="body-text">I've been giving The Night Affair to friends, clients, and skeptics for months. Here's what happens almost every time.</p>
+        <p class="body-text">They apply it skeptically at night. Two or three pumps, wash their hands, go to sleep. They're half-convinced it won't work, or that they'll wake up orange, or find a stained pillowcase.</p>
+        <p class="body-text">They wake up, look at the pillowcase first. <em>Clean.</em></p>
+        <p class="body-text">They look in the mirror. Their skin looks... different. Warmer. More radiant. Not tanned exactly &mdash; not yet, after one night. More like they slept well and woke up hydrated.</p>
+        <p class="body-text">They come back to me with the same question: &ldquo;What do I do wrong to make this work?&rdquo; And I tell them: you already did it right. Just do it again tonight.</p>
+
+        <div class="img-placeholder">
+          <span class="placeholder-icon">📷</span>
+          <span class="placeholder-title">BEFORE / AFTER &mdash; REAL CUSTOMER RESULT</span>
+          Side-by-side skin comparison: Day 0 (baseline skin tone) vs Day 5 (after nightly use).<br>
+          Same lighting, same angle, same person. Face or d&eacute;colletage.<br>
+          This is the highest-converting proof format in self-tanning. Make it real &mdash; no heavy editing.
+          <span class="placeholder-spec">Recommended: 720&times;360px &middot; Side-by-side 2:1 ratio &middot; Label each side “Before” / “After Day 5” &middot; Already in Drive: 1_ZkVUvrfzTyYF1GWeWi5lG1qPGjIjVGj &middot; JPG/WebP</span>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="img-placeholder" style="padding: 16px; display: flex; align-items: center; gap: 16px; text-align: left;">
+              <div style="width:48px;height:48px;border-radius:50%;border:2px dashed #D9B36C;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;">👤</div>
+              <div>
+                <span class="placeholder-title" style="font-size:13px;">CUSTOMER PHOTO &mdash; Rachel M.</span>
+                <span class="placeholder-spec" style="margin-top:2px;">48&times;48px &middot; Circle crop &middot; Real customer photo &middot; Optional but strongly recommended</span>
+              </div>
+            </div>
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="testimonial-quote">I NEVER thought I'd put a self-tanner on my face. But after reading about the formula I decided to try it. Zero breakouts. Zero orange. My skin just looked healthier in the morning. I'm on week 3 and my esthetician asked me what I changed.</div>
+            <div class="testimonial-author">Rachel M., 34 &mdash; acne-prone skin</div>
+          </div>
+          <div class="testimonial-card">
+            <div class="img-placeholder" style="padding: 16px; display: flex; align-items: center; gap: 16px; text-align: left;">
+              <div style="width:48px;height:48px;border-radius:50%;border:2px dashed #D9B36C;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;">👤</div>
+              <div>
+                <span class="placeholder-title" style="font-size:13px;">CUSTOMER PHOTO &mdash; Jamie K.</span>
+                <span class="placeholder-spec" style="margin-top:2px;">48&times;48px &middot; Circle crop &middot; Real customer photo &middot; Optional but strongly recommended</span>
+              </div>
+            </div>
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="testimonial-quote">Applied it at 11pm, forgot about it completely, woke up to the most natural glow I've ever gotten from a product. My sheets were spotless. The smell was actually nice &mdash; like a spa. I don't understand why no one has done this before.</div>
+            <div class="testimonial-author">Jamie K., 29</div>
+          </div>
+          <div class="testimonial-card">
+            <div class="img-placeholder" style="padding: 16px; display: flex; align-items: center; gap: 16px; text-align: left;">
+              <div style="width:48px;height:48px;border-radius:50%;border:2px dashed #D9B36C;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;">👤</div>
+              <div>
+                <span class="placeholder-title" style="font-size:13px;">CUSTOMER PHOTO &mdash; Olivia T.</span>
+                <span class="placeholder-spec" style="margin-top:2px;">48&times;48px &middot; Circle crop &middot; Real customer photo &middot; Optional but strongly recommended</span>
+              </div>
+            </div>
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="testimonial-quote">I've ruined two sets of expensive sheets with other self-tanners and swore I was done. The Night Affair left zero trace on mine. The glow lasted 5 days and faded evenly. No patches. I'm completely converted.</div>
+            <div class="testimonial-author">Olivia T., 38 &mdash; very fair skin</div>
+          </div>
+          <div class="testimonial-card">
+            <div class="img-placeholder" style="padding: 16px; display: flex; align-items: center; gap: 16px; text-align: left;">
+              <div style="width:48px;height:48px;border-radius:50%;border:2px dashed #D9B36C;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;">👤</div>
+              <div>
+                <span class="placeholder-title" style="font-size:13px;">CUSTOMER PHOTO &mdash; Megan R.</span>
+                <span class="placeholder-spec" style="margin-top:2px;">48&times;48px &middot; Circle crop &middot; Real customer photo &middot; Optional but strongly recommended</span>
+              </div>
+            </div>
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="testimonial-quote">The fact that it smells like a spa and not like wet cardboard was enough for me. The tan is real, it's natural-looking, and I've worn it three nights in a row building up color. Genuinely shocked.</div>
+            <div class="testimonial-author">Megan R., 31</div>
+          </div>
+          <div class="testimonial-card">
+            <div class="img-placeholder" style="padding: 16px; display: flex; align-items: center; gap: 16px; text-align: left;">
+              <div style="width:48px;height:48px;border-radius:50%;border:2px dashed #D9B36C;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;">👤</div>
+              <div>
+                <span class="placeholder-title" style="font-size:13px;">CUSTOMER PHOTO &mdash; Sarah B.</span>
+                <span class="placeholder-spec" style="margin-top:2px;">48&times;48px &middot; Circle crop &middot; Real customer photo &middot; Optional but strongly recommended</span>
+              </div>
+            </div>
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="testimonial-quote">Niacinamide AND hyaluronic acid AND a tan? My esthetician asked what I changed in my skincare routine. I told her and she immediately ordered a bottle herself.</div>
+            <div class="testimonial-author">Sarah B., 36</div>
+          </div>
+        </div>
+        <div class="press-row">
+          <span class="press-badge">&#11088; Oprah Award Winner</span>
+          <span class="press-badge">&#10022; As Seen in Allure</span>
+          <span class="press-badge">&#128300; Patent-Pending Formula</span>
+          <span class="press-badge">&#10003; Dermatologist Tested</span>
+        </div>
+        <div class="before-after">
+          <div class="ba-card before-card">
+            <div class="ba-label">Before</div>
+            <div class="ba-day">Day 0</div>
+            <div class="ba-desc">Even, natural complexion.<br>No color, slightly dull.</div>
+          </div>
+          <div class="ba-card after-card">
+            <div class="ba-label">After</div>
+            <div class="ba-day">Day 5</div>
+            <div class="ba-desc">Warm, golden radiance.<br>Even fade. Zero patchiness.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider"><span>&#10022;</span></div>
+
+      <div class="article-section">
+        <span class="section-label">Section 06</span>
+        <h2 class="section-title">The Night Affair: Try It Tonight</h2>
+        <p class="body-text">I stopped offering spray tan appointments the day The Night Affair was ready. What I was doing in an appointment &mdash; the prep, the technique, the formula &mdash; I could now put in a bottle.</p>
+        <p class="body-text">It takes 30 seconds to apply. You do it when you brush your teeth. You go to sleep. You wake up, rinse it off, and go about your morning.</p>
+        <p class="body-text">No appointment. No planning. No eight hours of not being able to shower. No $85 out of pocket for something that starts fading by day 8.</p>
+        <p class="body-text">Just the glow. On your schedule. Without the overhead.</p>
+      </div>
+
+      <div class="inline-cta">
+        <div class="ic-text">
+          <div class="ic-product">The Night Affair — $40</div>
+          <div class="ic-sub">Overnight face tanning mask · 30 seconds before bed · Wake up glowing</div>
+        </div>
+        <a href="https://msklabs.com/products/the-night-affair" class="ic-btn">Get Yours Tonight &rarr;</a>
+      </div>
+
+      
+      <div class="final-cta-section">
+        <div class="img-placeholder">
+          <span class="placeholder-icon">📷</span>
+          <span class="placeholder-title">LIFESTYLE CLOSE &mdash; THE MORNING REVEAL</span>
+          A woman waking up, natural morning light, glowing skin &mdash; no makeup, just radiance.<br>
+          This is the emotional close. Sell the morning reveal moment, not the bottle.<br>
+          Warm, golden-hour feel. She looks effortlessly beautiful. Natural glow, not &ldquo;tanned.&rdquo;
+          <span class="placeholder-spec">Recommended: 720&times;480px &middot; Warm natural lighting &middot; Lifestyle/editorial &middot; JPG/WebP</span>
+        </div>
+
+        <div class="final-cta-header">Ready to Wake Up Glowing?</div>
+        <div class="final-cta-title">The Night Affair</div>
+        <div class="final-cta-price">$40</div>
+        <p class="final-cta-sub">Overnight face tanning mask. Patent-pending formula. Skincare actives. No bronzer, no transfer, no orange. 30 seconds before bed. Rinse in the morning.</p>
+        <div class="ingredients-list">
+          <span class="ing-pill">DHA + Erythrulose Dual Complex</span>
+          <span class="ing-pill">Niacinamide</span>
+          <span class="ing-pill">Lactic Acid</span>
+          <span class="ing-pill">Squalane</span>
+          <span class="ing-pill">Hyaluronic Acid</span>
+        </div>
+        <div class="final-awards">
+          <span class="award-badge">&#11088; Oprah Award Winner</span>
+          <span class="award-badge">&#10022; Allure Feature</span>
+          <span class="award-badge">&#128300; Patent Pending</span>
+          <span class="award-badge">&#10003; Derm Tested</span>
+        </div>
+        <a href="https://msklabs.com/products/the-night-affair" class="btn-primary">Try The Night Affair Tonight &mdash; $40 &rarr;</a>
+        <a href="https://msklabs.com/products/the-bundle" class="btn-secondary">Also Available: The Bundle (Night Affair + The Quickie + Mitt) &mdash; $95 &middot; Save $30 &rarr;</a>
+        <p class="risk-reversal">&#128737; 30-Day Satisfaction Guarantee &mdash; If it doesn't work for your skin, we'll make it right.</p>
+      </div>
+
+    </main>
+
+    <aside class="sidebar-col">
+      <div class="sidebar-sticky" id="sidebar-sticky">
+        <div class="sidebar-card">
+          <div class="s-label">Try Tonight</div>
+          <div class="s-title">The Night Affair</div>
+          <div class="s-price">$40</div>
+          <div class="s-desc">Overnight face tanning mask. Patent-pending dual tanning complex. No bronzer, no transfer, no orange. 30 seconds before bed.</div>
+          <a href="https://msklabs.com/products/the-night-affair" class="btn-sidebar">Wake Up Glowing &rarr;</a>
+          <div class="s-risk">30-Day Guarantee &middot; Free Shipping $50+</div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <div class="mobile-sticky-cta" id="mobile-cta">
+    <div class="msc-text">
+      <div class="msc-product">The Night Affair</div>
+      <div class="msc-price">$40 &middot; 30-Day Guarantee</div>
+    </div>
+    <a href="https://msklabs.com/products/the-night-affair" class="msc-btn">Try Tonight &rarr;</a>
+  </div>
+
+  <footer class="article-footer">
+    <p>&copy; 2026 MSK Labs. This article is an advertorial. Results may vary. Statements have not been evaluated by the FDA.</p>
+  </footer>
+
+</div>
+
+<script>
+  window.addEventListener('scroll', function() {
+    var scrollTop = window.scrollY;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = (scrollTop / docHeight) * 100;
+    document.getElementById('progress-bar').style.width = progress + '%';
+  });
+
+  var sidebarSticky = document.getElementById('sidebar-sticky');
+  var mobileCTA = document.getElementById('mobile-cta');
+
+  window.addEventListener('scroll', function() {
+    sidebarSticky.classList.toggle('visible', window.scrollY > 300);
+    mobileCTA.classList.toggle('visible', window.scrollY > 600);
+  }, { passive: true });
+
+  sidebarSticky.classList.toggle('visible', window.scrollY > 300);
+  mobileCTA.classList.toggle('visible', window.scrollY > 600);
+</script>
+
+</body>
+</html>
